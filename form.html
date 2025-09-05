@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Flix - Add Movie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #0c0c0c;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #1a1a1a;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e62429;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        nav ul li a:hover {
+            color: #e62429;
+        }
+        
+        .active {
+            color: #e62429;
+            border-bottom: 2px solid #e62429;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .form-container h1 {
+            color: #e62429;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: #0c0c0c;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-group button {
+            background-color: #e62429;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .form-group button i {
+            margin-right: 8px;
+        }
+        
+        .form-group button:hover {
+            background-color: #ff3d42;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-footer a {
+            color: #e62429;
+            text-decoration: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            background-color: #1a1a1a;
+            color: #666;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="home.html" class="logo">
+                <i class="fas fa-film"></i> MARVEL FLIX
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="discover.html"><i class="fas fa-compass"></i> Discover</a></li>
+                    <li><a href="details.html"><i class="fas fa-info-circle"></i> Details</a></li>
+                    <li><a href="form.html" class="active"><i class="fas fa-plus-circle"></i> Add Movie</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1><i class="fas fa-plus-circle"></i> Add New Movie</h1>
+            <form id="movie-form">
+                <div class="form-group">
+                    <label for="title">Movie Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter movie title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">Release Year</label>
+                    <input type="number" id="year" name="year" min="1900" max="2030" placeholder="Enter release year" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="director">Director</label>
+                    <input type="text" id="director" name="director" placeholder="Enter director's name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genre">Genre</label>
+                    <select id="genre" name="genre" required>
+                        <option value="">Select a genre</option>
+                        <option value="action">Action</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science Fiction</option>
+                        <option value="horror">Horror</option>
+                        <option value="thriller">Thriller</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rating">Content Rating</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Select a rating</option>
+                        <option value="G">G - General Audiences</option>
+                        <option value="PG">PG - Parental Guidance</option>
+                        <option value="PG-13">PG-13 - Parents Strongly Cautioned</option>
+                        <option value="R">R - Restricted</option>
+                        <option value="NC-17">NC-17 - Adults Only</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="runtime">Runtime (minutes)</label>
+                    <input type="number" id="runtime" name="runtime" min="1" max="500" placeholder="Enter runtime in minutes">
+                </div>
+                
+                <div class="form-group">
+                    <label for="poster">Poster Image URL</label>
+                    <input type="url" id="poster" name="poster" placeholder="Enter URL for movie poster">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Movie Description</label>
+                    <textarea id="description" name="description" placeholder="Enter movie description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cast">Main Cast (separate with commas)</label>
+                    <input type="text" id="cast" name="cast" placeholder="e.g. Robert Downey Jr., Chris Evans, Scarlett Johansson">
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit"><i class="fas fa-plus"></i> Add Movie</button>
+                </div>
+            </form>
+            
+            <div class="form-footer">
+                <p>Go back to <a href="home.html">Homepage</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Marvel Flix. All rights reserved.</p>
+            <p>This content is provided for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('movie-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Movie added successfully! (This is a demo - no data was actually saved)');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
